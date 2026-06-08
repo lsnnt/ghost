@@ -195,7 +195,8 @@ func hasFile(db *sql.DB) http.HandlerFunc {
 		err := db.QueryRow(`
 			SELECT path
 			FROM files
-			WHERE full_sha256 = ?
+			WHERE full_sha256 = ? 
+			LIMIT 1
 		`, hash).Scan(&path)
 
 		if err == sql.ErrNoRows {
@@ -292,7 +293,7 @@ func main() {
 		path TEXT PRIMARY KEY,
 		modtime INTEGER,
 		size INTEGER,
-		full_sha256 TEXT UNIQUE,
+		full_sha256 TEXT,
 		first1mb_sha256 TEXT
 	)
 	`)
