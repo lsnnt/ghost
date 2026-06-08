@@ -1,3 +1,4 @@
 {
-    "DDir": ["/Users/nnt/Downloads/"]
+    "DDir": ["/Users/nnt/Downloads/"],
+    "dbpath": "/Users/nnt/Downloads/Ghost/files.db"
 }

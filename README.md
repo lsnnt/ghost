@@ -143,7 +143,7 @@ Create `conf.json` inside `daemon/`:
 
 ```json
 {
-  "DDir": "/path/to/shared/files"
+  "DDir": ["/path/to/shared/files"]
 }
 ```
 
@@ -237,6 +237,14 @@ Shared networks often suffer from repeated downloads of identical large files:
 GHOST reduces redundant internet traffic by turning the LAN itself into a cooperative cache.
 
 ---
+
+# Limitations
+
+This is a LAN project so it will only work if some other user in the same LAN is running the `daemon` and they have the file avaliable otherwise it will work as a normal downloader.
+
+
+# Ai Disclosure
+This code is Ai-Assisted
 
 # Inspiration 
 Idea and inspiration from : https://github.com/PurviMalhotra/Ghost

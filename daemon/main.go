@@ -5,6 +5,7 @@ import (
 	"database/sql"
 	"encoding/hex"
 	"encoding/json"
+	"flag"
 	"fmt"
 	"io"
 	"log"
@@ -253,7 +254,9 @@ func startMDNS(port int) (*mdns.Server, error) {
 
 func main() {
 
-	confFile, err := os.Open("conf.json")
+	cf := flag.String("c","conf.json","the config file location")
+	flag.Parse()
+	confFile, err := os.Open(*cf)
 	if err != nil {
 		log.Fatal("conf.json not found")
 	}
@@ -265,8 +268,20 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
+	home, err := os.UserHomeDir()
+	if err != nil {
+		log.Fatal(err)
+	}
 
-	db, err := sql.Open("sqlite3", "files.db")
+	dbDir := filepath.Join(home, ".local", "ghost", "db")
+
+	err = os.MkdirAll(dbDir, 0755)
+	if err != nil {
+		log.Fatal(err)
+	}
+	dbPath := filepath.Join(dbDir, "files.db")
+
+	db, err := sql.Open("sqlite3", dbPath)
 	if err != nil {
 		log.Fatal(err)
 	}
