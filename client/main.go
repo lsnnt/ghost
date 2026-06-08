@@ -93,7 +93,7 @@ func tryPeer(peer *mdns.ServiceEntry, endpoint string) (*http.Response, error) {
 		return resp, nil
 	}
 
-	resp.Body.Close()
+	defer resp.Body.Close()
 	return nil, fmt.Errorf("peer %s returned %d", peer.Host, resp.StatusCode)
 }
 
@@ -190,10 +190,10 @@ func main() {
 	if err != nil {
 		log.Fatal("fetching first 1MB:", err)
 	}
+	defer resp.Body.Close()
 
 	buf := make([]byte, 1024*1024)
 	n, readErr := io.ReadFull(resp.Body, buf)
-	resp.Body.Close()
 
 	if readErr != nil && readErr != io.ErrUnexpectedEOF {
 		log.Fatal("reading first 1MB:", readErr)
