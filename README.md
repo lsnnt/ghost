@@ -13,6 +13,11 @@ It allows machines on the same local network to automatically share already-down
 Instead of every machine downloading the same file separately from the internet, GHOST checks whether another peer on the LAN already has the file and downloads it locally.
 
 ---
+# Infrastructure
+
+![Infrastructure image](image.png)
+
+---
 # Video Demo (using two devices on one LAN)
 
 [![asciicast](https://asciinema.org/a/wI0On0WhwyeupHYH.svg)](https://asciinema.org/a/wI0On0WhwyeupHYH)
@@ -244,7 +249,7 @@ This is a LAN project so it will only work if some other user in the same LAN is
 
 
 # Ai Disclosure
-This code is Ai-Assisted
+This code is Ai-Assisted but if you cannot understand any function just contact me.
 
 # Inspiration 
 Idea and inspiration from : https://github.com/PurviMalhotra/Ghost
