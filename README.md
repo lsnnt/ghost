@@ -165,7 +165,7 @@ cd daemon
 Make sure conf.json is in same folder as daemon 
 The daemon will:
 
-* start HTTP server on port 8080
+* start HTTP server on port 14920 (normal ports may be occupied so)
 * advertise itself via mDNS
 * scan files every 30 seconds
 

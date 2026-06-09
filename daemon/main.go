@@ -320,14 +320,14 @@ func main() {
 	http.HandleFunc("/has/", hasFile(db))
 	http.HandleFunc("/hasfirst/", hasFirst1MB(db))
 	go func() {
-		log.Println("http server on :8080")
+		log.Println("http server on :14920")
 
-		err := http.ListenAndServe(":8080", nil)
+		err := http.ListenAndServe(":14920", nil)
 		if err != nil {
 			log.Fatal(err)
 		}
 	}()
-	mdnsServer, err := startMDNS(8080)
+	mdnsServer, err := startMDNS(14920)
 	if err != nil {
 		log.Fatal(err)
 	}
