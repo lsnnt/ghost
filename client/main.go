@@ -128,9 +128,6 @@ func main() {
 	peers := discoverPeers(3 * time.Second)
 	log.Printf("found %d peer(s)", len(peers))
 
-	// ----------------------------------------------------------------
-	// Mode 2: full hash lookup
-	// ----------------------------------------------------------------
 	if *hashFlag != "" {
 
 		for _, peer := range peers {
@@ -161,10 +158,6 @@ func main() {
 		fmt.Fprintln(os.Stderr, "hash not found on any LAN peer")
 		os.Exit(1)
 	}
-
-	// ----------------------------------------------------------------
-	// Mode 1: URL — fetch first 1 MB, hash it, check LAN, else fall back
-	// ----------------------------------------------------------------
 
 	// out is initialised from URL basename; peer Content-Disposition can
 	// override it below if -o was not explicitly given.

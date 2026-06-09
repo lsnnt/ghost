@@ -22,6 +22,7 @@ import (
 type Configuration struct {
 	DDir []string
 }
+
 // Function to calculate the full hash of sha256file
 func sha256Full(path string) (string, error) {
 
@@ -60,6 +61,7 @@ func sha256First1MB(path string) (string, error) {
 
 	return hex.EncodeToString(hash[:]), nil
 }
+
 // Function to compute hash and store it in a database if not alreasy there
 func processFile(db *sql.DB, path string, info os.FileInfo) error {
 
@@ -122,8 +124,8 @@ func processFile(db *sql.DB, path string, info os.FileInfo) error {
 	return err
 }
 
-// only implemented the file scanning inside a directory because recursively scanning a folder can result 
-// in many small files which are not required 
+// only implemented the file scanning inside a directory because recursively scanning a folder can result
+// in many small files which are not required
 func scanDirectory(db *sql.DB, root string) error {
 
 	entries, err := os.ReadDir(root)
@@ -182,7 +184,6 @@ func hasFirst1MB(db *sql.DB) http.HandlerFunc {
 		http.ServeFile(w, r, path)
 	}
 }
-
 
 func hasFile(db *sql.DB) http.HandlerFunc {
 
@@ -255,7 +256,7 @@ func startMDNS(port int) (*mdns.Server, error) {
 
 func main() {
 
-	cf := flag.String("c","conf.json","the config file location")
+	cf := flag.String("c", "conf.json", "the config file location")
 	flag.Parse()
 	confFile, err := os.Open(*cf)
 	if err != nil {
@@ -334,7 +335,7 @@ func main() {
 
 	for {
 		log.Println("scanning directory...")
-		for _,e:= range conf.DDir {
+		for _, e := range conf.DDir {
 			err := scanDirectory(db, e)
 			if err != nil {
 				log.Println(err)
