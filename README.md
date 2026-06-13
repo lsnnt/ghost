@@ -1,6 +1,6 @@
-# GHOST
+# NGHOST
 
-GHOST is a LAN-first peer-assisted file downloader written in Go.
+NGHOST is a LAN-first peer-assisted file downloader written in Go.
 
 It allows machines on the same local network to automatically share already-downloaded files with each other, reducing repeated internet downloads and improving download speeds on shared networks such as:
 
@@ -10,7 +10,7 @@ It allows machines on the same local network to automatically share already-down
 * offices
 * maker spaces
 
-Instead of every machine downloading the same file separately from the internet, GHOST checks whether another peer on the LAN already has the file and downloads it locally.
+Instead of every machine downloading the same file separately from the internet, NGHOST checks whether another peer on the LAN already has the file and downloads it locally.
 
 ---
 # Infrastructure
@@ -32,7 +32,7 @@ When downloading a file:
 
 1. The client downloads only the first 1 MB from the internet
 2. A SHA256 hash of that chunk is computed
-3. The LAN is scanned using mDNS for GHOST peers
+3. The LAN is scanned using mDNS for NGHOST peers
 4. Each peer is queried:
 
    * “Do you have a file matching this hash?”
@@ -94,7 +94,7 @@ The client:
 # Project Structure
 
 ```text
-ghost/
+nghost/
 ├── client/
 │   └── main.go (client code)
 ├── daemon/
@@ -119,8 +119,8 @@ ghost/
 ## Clone
 
 ```bash
-git clone <repo>
-cd ghost
+git clone https://github.com/lsnnt/nghost.git
+cd nghost
 go mod tidy
 ```
 
@@ -217,7 +217,7 @@ Instead of downloading from the internet again, the file is transferred directly
 
 # Security
 
-GHOST is designed for trusted local networks and cooperative file sharing.
+NGHOST is designed for trusted local networks and cooperative file sharing.
 
 Current implementation:
 
@@ -239,7 +239,7 @@ Shared networks often suffer from repeated downloads of identical large files:
 * lecture videos
 * development tools
 
-GHOST reduces redundant internet traffic by turning the LAN itself into a cooperative cache.
+NGHOST reduces redundant internet traffic by turning the LAN itself into a cooperative cache.
 
 ---
 
